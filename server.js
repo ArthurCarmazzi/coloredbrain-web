@@ -48,6 +48,13 @@ app.get(/^\/(index|pricing|trainers|intro|webinar|demo|team-simulator|ai-culture
   res.redirect(301, `/${page}${query}`);
 });
 
+// The January 2027 live session has a second address for DISC practitioners: same page file, the page itself swaps the headline and story.
+// Kept out of search engines so it never competes with /webinar.
+app.get("/webinar-disc", (req, res) => {
+  res.set("X-Robots-Tag", "noindex, nofollow");
+  res.sendFile(path.join(PUBLIC_DIR, "webinar.html"));
+});
+
 // The Whop offer page is shared by direct link only: keep it out of search engines
 app.use("/intro", (req, res, next) => {
   res.set("X-Robots-Tag", "noindex, nofollow");
