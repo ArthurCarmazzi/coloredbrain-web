@@ -42,7 +42,7 @@ app.get(["/toys", "/toys.html"], (req, res) => {
 });
 
 // Old .html links keep working but move to clean URLs: /pricing.html -> /pricing
-app.get(/^\/(index|pricing|trainers|intro|webinar|demo|team-simulator|ai-culture-mixer|webinar-thanks|vip-welcome)\.html$/, (req, res) => {
+app.get(/^\/(index|pricing|trainers|intro|webinar|demo|team-simulator|ai-culture-mixer|webinar-thanks|vip-welcome|scientific-foundations)\.html$/, (req, res) => {
   const page = req.params[0] === "index" ? "" : req.params[0];
   const query = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
   res.redirect(301, `/${page}${query}`);
