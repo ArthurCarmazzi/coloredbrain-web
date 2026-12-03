@@ -9,6 +9,10 @@
 - [What Kind of AI Culture Leader Are You?](https://home.coloredbrain.com/ai-culture-mixer): 10 sliders about what YOU do reveal one of five AI culture leader types and the culture it builds.
 - [All simulators](https://home.coloredbrain.com/simulators): the full list.
 
+## The research
+
+- [The Science Behind Colored Brain](https://home.coloredbrain.com/scientific-foundations): the five published papers, rated Measured, Preliminary or Hypothesis, with what is not yet proven. Honest about limits.
+
 ## Core ideas
 
 - Brain Colors, four ways of getting clarity:
