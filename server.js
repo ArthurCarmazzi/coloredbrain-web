@@ -35,11 +35,24 @@ app.use((req, res, next) => {
   next();
 });
 
+// The free simulators hub used to live at /toys: send the old address (and old links, with any query string) to /simulators
+app.get(["/toys", "/toys.html"], (req, res) => {
+  const query = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
+  res.redirect(301, `/simulators${query}`);
+});
+
 // Old .html links keep working but move to clean URLs: /pricing.html -> /pricing
-app.get(/^\/(index|pricing|trainers|intro|webinar|demo|webinar-thanks|vip-welcome|scientific-foundations)\.html$/, (req, res) => {
+app.get(/^\/(index|pricing|trainers|intro|webinar|demo|team-simulator|ai-culture-mixer|webinar-thanks|vip-welcome|scientific-foundations)\.html$/, (req, res) => {
   const page = req.params[0] === "index" ? "" : req.params[0];
   const query = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
   res.redirect(301, `/${page}${query}`);
+});
+
+// The January 2027 live session has a second address for DISC practitioners: same page file, the page itself swaps the headline and story.
+// Kept out of search engines so it never competes with /webinar.
+app.get("/webinar-disc", (req, res) => {
+  res.set("X-Robots-Tag", "noindex, nofollow");
+  res.sendFile(path.join(PUBLIC_DIR, "webinar.html"));
 });
 
 // The Whop offer page is shared by direct link only: keep it out of search engines
