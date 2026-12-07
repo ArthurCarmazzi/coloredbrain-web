@@ -195,6 +195,10 @@ footer{padding:22px 0 46px;color:var(--muted);font-size:13px}
 .tb-btn{background:var(--ai);color:#1a1400;border-radius:999px;font-weight:800;font-size:13px;padding:8px 14px;white-space:nowrap}
 @media (max-width:480px){.topbar-in{padding:0 14px}.tb-brand{font-size:16px;gap:6px}.tb-brand img{height:24px}.tb-nav{gap:10px}.tb-link{font-size:13px}.tb-btn{font-size:12.5px;padding:7px 11px}}
 </style>
+<!-- Privacy guard: removes personal details (email, name, phone) from the page address before any tracking tag reads it. Keep this ABOVE the Meta, LinkedIn and Google tags. -->
+<script>
+(function(){try{var u=new URL(location.href),d=[];u.searchParams.forEach(function(v,k){if(/e-?mail|name|phone|mobile/i.test(k)||/^(em|fn|ln|ph|tel)$/i.test(k)||/[^ @]+@[^ @]+[.][a-z]{2,}/i.test(v))d.push(k)});if(d.length){d.forEach(function(k){u.searchParams.delete(k)});history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}})();
+</script>
 <!-- Facebook Pixel (same id as the rest of the site) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
