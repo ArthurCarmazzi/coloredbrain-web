@@ -20,6 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Privacy guard: removes personal details (email, name, phone) from the page address before any tracking tag reads it. Keep this ABOVE the Meta, LinkedIn and Google tags. -->
+<script>
+(function(){try{var u=new URL(location.href),d=[];u.searchParams.forEach(function(v,k){if(/e-?mail|name|phone|mobile/i.test(k)||/^(em|fn|ln|ph|tel)$/i.test(k)||/[^ @]+@[^ @]+[.][a-z]{2,}/i.test(v))d.push(k)});if(d.length){d.forEach(function(k){u.searchParams.delete(k)});history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}})();
+</script>
 <!-- Facebook Pixel (same id as the rest of the site) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
