@@ -100,15 +100,12 @@ section{padding-block:64px;border-top:1px solid var(--line)}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible{outline:3px solid var(--d4);outline-offset:2px}
 .btn-cta{background:var(--cta);border-color:var(--cta);color:var(--cta-ink);font-size:17px;padding:16px 32px}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 .mono-tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 /* Nav */
 nav{display:flex;align-items:center;gap:18px;padding-block:16px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
 .logo{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.1;display:flex;flex-direction:column;gap:3px;margin-right:auto;text-decoration:none}
 .logo em{font-family:var(--mono);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-nav a.nlink{text-decoration:none;font-size:14.5px;color:var(--ink2)}
-nav a.nlink:hover{color:var(--ink)}
 nav .btn{padding:9px 18px;font-size:14px}
 /* Hero: copy on the left, registration form on the right, so the form is on the first screen instead of the twelfth */
 .hero{border-top:none;padding-block:32px 56px}
@@ -212,7 +209,7 @@ footer{border-top:1px solid var(--line);padding-block:26px;font-size:13.5px;colo
   .stats{grid-template-columns:repeat(2,1fr)}
   .session{grid-template-columns:1fr;gap:12px}
   .session .when{flex-direction:row;align-items:baseline;gap:14px;flex-wrap:wrap}
-  nav a.nlink,nav .btn.navcta{display:none}
+  nav .btn.navcta{display:none}
   section{padding-block:52px}
   /* On a phone the headline sub and ticks move below the form so the form lands on screen two, not screen twelve */
   .hero .cta{display:none}
@@ -241,13 +238,7 @@ footer{border-top:1px solid var(--line);padding-block:26px;font-size:13.5px;colo
 
 <div class="wrap">
 <nav>
-  <a class="logo" href="/" target="_blank" rel="noopener">Colored Brain <em>Live Session</em></a>
-  <a class="nlink" href="/#how" target="_blank" rel="noopener">How It Works</a>
-  <a class="nlink" href="/#teams" target="_blank" rel="noopener">For Teams</a>
-  <a class="nlink" href="/trainers" target="_blank" rel="noopener">For Trainers</a>
-  <a class="nlink" href="/pricing" target="_blank" rel="noopener">Pricing</a>
-  <a class="nlink" href="/#faq" target="_blank" rel="noopener">FAQ</a>
-  <a class="btn btn-ghost" href="/demo" target="_blank" rel="noopener">Try the Demo</a>
+  <span class="logo">Colored Brain <em>Live Session</em></span>
   <a class="btn navcta" href="#register">Claim My Seat</a>
 </nav>
 
@@ -266,7 +257,7 @@ footer{border-top:1px solid var(--line);padding-block:26px;font-size:13.5px;colo
 
       <div class="cta">
         <a class="btn btn-cta" href="#register">Claim my free seat + my result</a>
-        <span class="trust">100% free · one hour · a brain process with genetic foundations, tested with more than 8,000 people</span>
+        <span class="trust">Free live session. 60 minutes. Tue 19 Jan, 7 PM Singapore, 3 PM Dubai.</span>
       </div>
       <div class="host">
         <img src="/img/arthur-hero.webp" alt="Arthur Carmazzi" width="84" height="84" loading="eager">
@@ -283,11 +274,12 @@ footer{border-top:1px solid var(--line);padding-block:26px;font-size:13.5px;colo
     <div class="hero-form" id="register">
       <div class="card regbox">
         <div class="kicker">Claim your free seat</div>
-        <h2>Your seat and your Colored Brain result, free</h2>
+        <h2>Your free seat for 19 Jan, plus your Colored Brain assessment today ($40 value)</h2>
         <p class="lead">Register and your assessment link lands in your inbox today. Your join link follows by email.</p>
         <iframe id="wj-form" title="Live session registration" hidden></iframe>
         <p class="fine" id="fallback" style="font-size:13px;color:var(--muted)" hidden>Form not showing? <a id="fallback-link" href="#" target="_blank" rel="noopener">Open the registration form</a></p>
         <p class="soon" id="soon"><b>Registration opens shortly.</b> The seats for 19 January are being set up now. Check back in a day or two.</p>
+        <p class="fine" style="font-size:13.5px;color:var(--ink2)"><b>Proof it lands:</b> a short intro session led to a contract with Singapore's public health system.</p>
         <p class="fine" style="font-size:13px;color:var(--muted)">The live room map is built from the results of the people on the call, so take your assessment as soon as you register.</p>
       </div>
     </div>
@@ -336,7 +328,7 @@ footer{border-top:1px solid var(--line);padding-block:26px;font-size:13.5px;colo
     </div>
     <div class="card session">
       <div class="when"><span class="num">3</span><span class="day">Part three</span><span class="time">What clients pay for</span></div>
-      <div class="body"><span class="mono-tag">The HOW</span><h3>From an insight to work a client pays for</h3><p>How certified trainers build Colored Brain into one and two day programmes, and where it sits beside DISC and the tools you already use. For anyone who wants to go further, there is an invitation at the end. No pressure, and everything before it is yours either way.</p><p class="out"><b>Outcome:</b> a clear picture of what you could put in front of a client this quarter.</p></div>
+      <div class="body"><span class="mono-tag">The HOW</span><h3>From an insight to work a client pays for</h3><p>How certified trainers build Colored Brain into one and two day programmes, and where it sits beside DISC and the tools you already use. Last 10 minutes: how the Colored Brain Trainer certification works, if it suits you. Everything before that is yours either way.</p><p class="out"><b>Outcome:</b> a clear picture of what you could put in front of a client this quarter.</p></div>
     </div>
   </div>
 </section>
@@ -414,7 +406,7 @@ footer{border-top:1px solid var(--line);padding-block:26px;font-size:13.5px;colo
     <details><summary>Is this just another personality test?</summary><p>No. Personality tests describe who someone is. Colored Brain identifies how a person gets clarity, which is what decides how and when they act. Your client cannot do much with a label. They can do a lot once they know what each person needs in order to move.</p></details>
     <details><summary>I already use DISC. Why add this?</summary><p>Keep it. DISC tells you what a person does, and it is very useful for that. Colored Brain shows how they get there. Two people with the same DISC profile can take action in completely different ways, and that difference is usually where the team gets stuck.</p></details>
     <details><summary>Do I need prior Colored Brain knowledge?</summary><p>No. You take your own assessment when you register, so every idea in the session lands on your own result first.</p></details>
-    <details><summary>Is this a sales pitch in disguise?</summary><p>No. The hour is teaching: the process, your own result, the live room map and how trainers use it. At the end there is an invitation for people who want to go deeper. Take it or leave it, everything you learned is yours to use either way.</p></details>
+    <details><summary>Is this a sales pitch in disguise?</summary><p>No. The hour is teaching: the process, your own result, the live room map and how trainers use it. The last 10 minutes cover how the Colored Brain Trainer certification works, for anyone who wants it. Take it or leave it, everything you learned is yours to use either way.</p></details>
     <details><summary>Is it really free?</summary><p>Yes. The session and your personal Colored Brain assessment ($40 value) are free.</p></details>
     <details><summary>What if I cannot attend live?</summary><p>Plan to be there. The room map is built live from the people on the call, and that is the part you will remember. It is one hour.</p></details>
   </div>
