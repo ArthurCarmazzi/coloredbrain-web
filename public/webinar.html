@@ -436,12 +436,38 @@ const WJ_HASH = 'y46xgao4';
 const VARIANT = document.documentElement.classList.contains('v-disc') ? 'disc' : 'main';
 const EVENT_NAME = 'ai-live-session-jan-2027-' + VARIANT;
 
+// WHERE DID THIS PERSON COME FROM. Ad and email links carry tags in the address (utm_source, utm_medium, utm_campaign,
+// utm_content, and Facebook's own fbclid). The first tagged visit is remembered in this browser for 90 days, so the tags
+// survive if the person clicks around the site and comes back to register later. The tags are then handed to
+// WebinarJam with the registration, which is where the masterclass admin list reads them from.
+// No tags at all is saved as "direct". A Facebook click with no utm tags is saved as "facebook / untagged-click".
+const CB_SOURCE = (function(){
+  const KEYS=['utm_source','utm_medium','utm_campaign','utm_content','fbclid'], STORE='cb_first_touch', DAYS=90;
+  const tidy=v=>{ v=String(v||'').trim().slice(0,150); return v.indexOf('@')>-1 ? '' : v; };
+  let first=null;
+  try{ const j=JSON.parse(localStorage.getItem(STORE)||'null'); if(j && j.at && Date.now()-j.at < DAYS*864e5 && j.tags) first=j.tags; }catch(e){}
+  if(!first){
+    const q=new URLSearchParams(location.search), now={};
+    KEYS.forEach(k=>{ const v=tidy(q.get(k)); if(v) now[k]=v; });
+    if(Object.keys(now).length){ first=now; try{ localStorage.setItem(STORE, JSON.stringify({at:Date.now(), tags:now})); }catch(e){} }
+  }
+  first=first||{};
+  const out={};
+  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k=>{ const v=tidy(first[k]); if(v) out[k]=v; });
+  const fb=tidy(first.fbclid);
+  if(!Object.keys(out).length){ if(fb){ out.utm_source='facebook'; out.utm_medium='untagged-click'; } else { out.utm_source='direct'; } }
+  if(!out.utm_source) out.utm_source='direct';
+  // WebinarJam keeps the five utm fields and drops anything else, so the Facebook click id travels in utm_term.
+  if(fb) out.utm_term='fbclid.'+fb;
+  return out;
+})();
+
 // WebinarJam's form talks to this page with postMessage: it asks us to resize it and, after a successful
 // registration, to redirect to the thank you page. Without this listener the click looks like it does nothing.
 (function(){
   const f=document.getElementById('wj-form');
   if(!WJ_ID || !WJ_HASH) return;
-  const src='https://event.webinarjam.com/register/'+encodeURIComponent(WJ_ID)+'/'+encodeURIComponent(WJ_HASH)+'/form-embed?formBgColor=%23ffffff&formBgOpacity=1&formAccentColor=%23C8322B&formAccentOpacity=1&formButtonText=Claim%20My%20Free%20Seat';
+  const src='https://event.webinarjam.com/register/'+encodeURIComponent(WJ_ID)+'/'+encodeURIComponent(WJ_HASH)+'/form-embed?formBgColor=%23ffffff&formBgOpacity=1&formAccentColor=%23C8322B&formAccentOpacity=1&formButtonText=Claim%20My%20Free%20Seat&'+new URLSearchParams(CB_SOURCE).toString();
   document.getElementById('soon').hidden=true;
   document.getElementById('fallback-link').href=src;
   document.getElementById('fallback').hidden=false;

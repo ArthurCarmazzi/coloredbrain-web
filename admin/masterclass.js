@@ -95,7 +95,11 @@ async function build() {
         signup: r.signup_date,
         day: dayKey(r.signup_date),
         source: r.utm_source || "",
+        medium: r.utm_medium || "",
         campaign: r.utm_campaign || "",
+        content: r.utm_content || "",
+        // The webinar page puts Facebook's click id in utm_term as "fbclid.<id>"
+        fbclid: /^fbclid\./.test(r.utm_term || "") ? r.utm_term.slice(7) : "",
         kind: classify(email),
         sessions: {},
         attendedAny: false,
