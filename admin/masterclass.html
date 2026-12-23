@@ -101,14 +101,14 @@ td.num{font-variant-numeric:tabular-nums}
   <div class="card">
     <h2>Where sign ups come from</h2>
     <div class="bars" id="sources"></div>
-    <div class="note">Sources come from the utm tags on your ad and email links. "No tracking tag" means the link had none, so add utm_source to every ad URL.</div>
+    <div class="note">Sources come from the utm tags on your ad and email links. "No tracking tag" means the person registered before the webinar page started passing tags on. From now on a visit with no tags shows as "direct".</div>
   </div>
 </section>
 
 <section class="grid">
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Registrants</h2><label class="toggle"><input type="checkbox" id="showall"> Show team, tests and throwaway emails (<span id="k-excl">0</span>)</label></div>
-    <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Signed up</th><th>Source</th><th>Sessions attended</th><th>Type</th></tr></thead><tbody id="people"></tbody></table></div>
+    <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Signed up</th><th>Source</th><th>Medium</th><th>Campaign</th><th>Ad</th><th>Sessions attended</th><th>Type</th></tr></thead><tbody id="people"></tbody></table></div>
   </div>
 </section>
 </div>
@@ -145,7 +145,7 @@ function render(){
   bars($('sources'),d.bySource,8);
   $('sessions').innerHTML=d.attendance.map(a=>`<tr><td>${esc(a.label)}</td><td class="num">${a.registered}</td><td class="num">${a.attended}</td><td class="num">${a.registered?Math.round(a.attended/a.registered*100)+'%':'–'}</td></tr>`).join('');
   const list=d.people.filter(p=>showAll||p.kind==='real');
-  $('people').innerHTML=list.length?list.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.email)}</td><td>${esc(p.country)}</td><td>${esc(p.signup)}</td><td>${esc(p.source||'–')}</td><td>${d.schedules.map(s=>`<span class="dot ${p.sessions[s.id]&&p.sessions[s.id].attended?'on':''}" title="${esc(s.label)}"></span>`).join('')}</td><td><span class="tag ${p.kind}">${p.kind}</span></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No real registrants yet. Tick the box above to see team and test sign ups.</td></tr>';
+  $('people').innerHTML=list.length?list.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.email)}</td><td>${esc(p.country)}</td><td>${esc(p.signup)}</td><td>${esc(p.source||'no tag')}${p.fbclid?' <span title="Facebook click id: '+esc(p.fbclid)+'">(fb click)</span>':''}</td><td>${esc(p.medium||'')}</td><td>${esc(p.campaign||'')}</td><td>${esc(p.content||'')}</td><td>${d.schedules.map(s=>`<span class="dot ${p.sessions[s.id]&&p.sessions[s.id].attended?'on':''}" title="${esc(s.label)}"></span>`).join('')}</td><td><span class="tag ${p.kind}">${p.kind}</span></td></tr>`).join(''):'<tr><td colspan="10" class="empty">No real registrants yet. Tick the box above to see team and test sign ups.</td></tr>';
 }
 async function load(fresh){
   $('updated').textContent='Loading…';
